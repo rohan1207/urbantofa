@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8b5e3c",
+                        "background-light": "#fbfaf9",
+                        "background-dark": "#1d1815",
+                        "pastel-pink": "#fce7f3",
+                        "neutral-soft": "#f0edea",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "serif": ["Georgia", "serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>Urban Tofa - Artisan Bakery</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-neutral-soft dark:border-primary/20">
+<div class="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
+<div class="flex items-center gap-12">
+<div class="flex items-center gap-3">
+<img alt="Urban Tofa Logo" class="h-10 w-auto" data-alt="Urban Tofa elegant bakery brand logo" src="logo.png"/>
+<h1 class="text-xl font-bold tracking-tight text-primary">Urban Tofa</h1>
+</div>
+<nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+<a class="hover:text-primary transition-all hover:scale-110" href="#">Menu</a>
+<a class="hover:text-primary transition-all hover:scale-110" href="#">Order</a>
+<a class="hover:text-primary transition-all hover:scale-110" href="#">About</a>
+<a class="hover:text-primary transition-all hover:scale-110" href="#">Gallery</a>
+<a class="hover:text-primary transition-all hover:scale-110" href="#">Contact</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden sm:flex items-center bg-neutral-soft dark:bg-primary/10 rounded-full px-4 py-2">
+<span class="material-symbols-outlined text-primary text-xl">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-32 lg:w-48 placeholder:text-primary/50" placeholder="Search treats..." type="text"/>
+</div>
+<button class="relative p-2 text-primary hover:scale-110 transition-all bounce-on-hover">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="absolute top-1 right-1 bg-primary text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center float-animation">0</span>
+</button>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative h-[85vh] min-h-[600px] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center parallax" data-speed="0.5" data-alt="Freshly baked artisan bread and croissants on a wooden table" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA62bQLcscbEHBwx5it8s2vYlQR-3TaGteDzqhOswyDFojhXLk7EMKDxYGgvaYAsWtobCpOdCn4ETuN_F4kY-004wi6WvjFBIMN3RdcYOFHyyr6lEDWr1uxK48UAqkWgz7zatcbyfhs0hL6xLy73UQjiML9-KoIJGMZkHrgXuQ-MWJVBp-xuNnetjYVQBV8YjUpH03EO8q0znX5vo_4vplLjoMrB50bVFxrK5v96ov_Rci6OSFilmpVkdqkPXydpXxet_BVoqiJd0l9')">
+<div class="absolute inset-0 bg-black/30"></div>
+</div>
+<div class="relative z-10 text-center px-6 max-w-4xl animate-on-scroll fade-up">
+<h2 class="text-white font-serif text-5xl md:text-7xl font-bold mb-6 leading-tight">Freshly Baked Happiness Every Day</h2>
+<p class="text-white/90 text-lg md:text-xl mb-10 max-w-2xl mx-auto font-light animate-on-scroll fade-up stagger-2">Artisan breads, cakes, and pastries made with love using the finest local ingredients.</p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-on-scroll fade-up stagger-3">
+<button class="w-full sm:w-auto px-8 py-4 bg-primary text-white font-bold rounded-lg hover:brightness-110 transition-all shadow-lg btn-ripple animated-gradient">View Menu</button>
+<button class="w-full sm:w-auto px-8 py-4 bg-white/20 backdrop-blur-md text-white border border-white/30 font-bold rounded-lg hover:bg-white/30 transition-all btn-ripple glass-effect">Order Online</button>
+</div>
+</div>
+</section>
+<!-- Featured Products -->
+<section class="py-24 px-6 lg:px-10 max-w-7xl mx-auto">
+<div class="text-center mb-16 animate-on-scroll fade-up">
+<span class="text-primary font-bold tracking-widest text-xs uppercase block mb-4">Handcrafted Delights</span>
+<h3 class="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-slate-100">Our Freshly Baked Favorites</h3>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Product 1 -->
+<div class="group cursor-pointer animate-on-scroll fade-up stagger-1 card-hover">
+<div class="aspect-square overflow-hidden rounded-xl mb-4 img-overlay-effect glow-on-hover">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Golden buttery croissants stacked on a tray" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACD61G32Ts86hlplB6O9FFLSTYHrncBiPrlgn9DBbw3tQV1H9ajLBdFfNSFbsVon94TP1NJGNdfpKlxRM_HPjJX7WvTEbEiuNvFSi7OqZTw5BKAfCRrCKiatby-8qG-K0z-HplBgZHDvY-d6XrenXWVpqyzABQMQfXZNvcd-RJN2bav7dW4P3ITyuBibr8Utvo9CSHTNFRUOVNhjgg4UW-q5UlXenMhMOhL4VUlutfoEx3ZigTFZG1ZnNWz8Kb8DF75_mciQsr6Vu-"/>
+</div>
+<h4 class="text-xl font-bold mb-1">Croissants</h4>
+<p class="text-primary/70 dark:text-primary/90 text-sm">Flaky &amp; Buttery French Classic</p>
+</div>
+<!-- Product 2 -->
+<div class="group cursor-pointer animate-on-scroll fade-up stagger-2 card-hover">
+<div class="aspect-square overflow-hidden rounded-xl mb-4 img-overlay-effect glow-on-hover">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Rich chocolate layered cake with ganache" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqcsQeTYe4h4vgl9ain5chRr6LrUvw1CIbG6DVx1Wlg4CKKB3WKYUvbsJ_5upIVbsKgp4V1WjHhq_gqHBgc6eZSF4IIIWTKIjkLAW5UxjLxcS8SrifVQD5OUc95C-PvH99yG6gb1Ms4oVsVOZVnDwLWqdK7W64xTtJZV1xGqXBoQktamc8QCteGu1b7MrSgSCQQJNpxf2HRdcjC-wHk0IIGqXhJ0RgI6bFghCAjobRVkaPVoJGw6Ylns1xsP0ABi2-NnC4lCZlte1F"/>
+</div>
+<h4 class="text-xl font-bold mb-1">Chocolate Cake</h4>
+<p class="text-primary/70 dark:text-primary/90 text-sm">Rich &amp; Decadent Midnight Cocoa</p>
+</div>
+<!-- Product 3 -->
+<div class="group cursor-pointer animate-on-scroll fade-up stagger-3 card-hover">
+<div class="aspect-square overflow-hidden rounded-xl mb-4 img-overlay-effect glow-on-hover">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Assorted colorful French macarons" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAqt1wfICR6qQKYZ5Xmg3QHF2aHY1HVUpcXVw35UmlXqi6PIK-mueH5VaBpR162U38Aku2AswU_saJZ6FIjthGrp5ChAK0H7XYhIb04WhChN25sl-qQMdHXVxUDPZIMxwckdtOlR4PlvWl0Wt_7FEzAwn-yqt2D0Vqo-O6JKrgmMOsur2rLhAmaP50M3zDE1bbXSe7j74d9Qv6B_mnlGUJ5W8sPiTniLYq9-qPhAfbosrx-PEFq2R7AvKWhKFiXRwsCOxvvQojtPJ8"/>
+</div>
+<h4 class="text-xl font-bold mb-1">Macarons</h4>
+<p class="text-primary/70 dark:text-primary/90 text-sm">Colorful Almond Delights</p>
+</div>
+<!-- Product 4 -->
+<div class="group cursor-pointer animate-on-scroll fade-up stagger-4 card-hover">
+<div class="aspect-square overflow-hidden rounded-xl mb-4 img-overlay-effect glow-on-hover">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Rustic sourdough bread loaf with scored crust" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWMLSZ4xxv520z8bkEZIClXc50CbD74uTQnLeQXGjfenxzTGqviISR86yUwsIgTIK8HsarCxeRr5-yzVRY8b_13AsHsnvLkIO9dSNR7j8UouY4d6MSLyHA1Zzcy9JsIDdCHfqECvWy2EtjdIChSsC5TJPiYx91BZQKsyb5D3Z9-dThdZWVYCgr32dmQ3JXh_P7ZLekdY1hEWYf1GctkLzZM6F0isPGiZ2FiioNgplKZdT4yj8GttbKpIEgXMa_3ZydK1xH10IiMFg6"/>
+</div>
+<h4 class="text-xl font-bold mb-1">Sourdough Bread</h4>
+<p class="text-primary/70 dark:text-primary/90 text-sm">Authentic Fermented Crust</p>
+</div>
+<!-- Product 5 -->
+<div class="group cursor-pointer animate-on-scroll fade-up stagger-5 card-hover">
+<div class="aspect-square overflow-hidden rounded-xl mb-4 img-overlay-effect glow-on-hover">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Gourmet cupcakes with vanilla frosting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0UdSDmgGDxbar61gqARmDTVymKGVaSPdSiKsDbYbBvv7AsBcHaUg1B7-zFUJikYq6IMFsSGrBHCUUEwk_9Lkjfq2MSu-6ku5GXvi9pFAC1bRIuzyclgRzPxd_SUrRQqVVQCqMN4rsLFbV-qAgzfAUZ6Pkbb7MM5gb53hKeJhPXqrC7P5NhkQzCc3Lg-46J8_U0hbJ7hSzqgPsCRoXPfAacq9B4tV-BKofAab4P5GmaCx9xmoWQMR8cfT5hcbCMSIjmbxUbZA7T3pU"/>
+</div>
+<h4 class="text-xl font-bold mb-1">Cupcakes</h4>
+<p class="text-primary/70 dark:text-primary/90 text-sm">Sweet Toppings &amp; Soft Sponge</p>
+</div>
+<!-- Product 6 -->
+<div class="group cursor-pointer animate-on-scroll fade-up stagger-6 card-hover">
+<div class="aspect-square overflow-hidden rounded-xl mb-4 img-overlay-effect glow-on-hover">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Freshly glazed cinnamon rolls with icing" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcj1XGejBCxWB-S1v-OH4TkYK7UfNZqE89LMBByJH0nZ_hVnNlC4yaKNu8aLCoR1JUpCfBkBFMGM8GbXCZfZLO47QmZkJCXD_NdqA92iSrTtOlHyN7vud00gsxKMZh6QDF-qg5I9oFYyaT_v8653d_MFX2k0OaB8u4ePHPaaND-RQc1r8G7LU1uJYNDu7Vdu4VSU6mJ7DHDxNs6Rukv1CAuyPYkeVLfcfbgA_IFVfvd-IVXyrJ-uuNygoU-l08u467tILD4aYiSL9n"/>
+</div>
+<h4 class="text-xl font-bold mb-1">Cinnamon Rolls</h4>
+<p class="text-primary/70 dark:text-primary/90 text-sm">Spiced Perfection with Glaze</p>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="bg-neutral-soft dark:bg-primary/5 py-24 px-6 lg:px-10">
+<div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+<div class="relative animate-on-scroll fade-left">
+<div class="aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="Artisanal baker dusting flour on fresh dough" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8IcdramraXIdVmSChLDmK5oR_AvCADnb9s2wVnom4c60NKmISfLhpziWmxAKJpFyEQ15vLzcY62oYyV3QAWJfJ66dcX4LWH2XWHv60z8j_7kNbpDbDDYL2fRMMPok8oO0-DZjvJlQB6BzGKxb7L-l2xdqaDKJE-SrQ8lOTq3v7vhQdZ9D-Yv1ul8BiC_h77UKm2TqbEdDF4s7QpYMxrUqfaXHgtVJJr5h1o15T7Sgp3d--KgmlPQhy_t95c-hPbK6Itd5jjjg6tEG"/>
+</div>
+<div class="absolute -bottom-6 -right-6 bg-white dark:bg-background-dark p-8 rounded-xl shadow-xl hidden lg:block float-animation glow-on-hover">
+<p class="text-4xl font-serif font-bold text-primary">12+</p>
+<p class="text-sm font-medium">Years of Craft</p>
+</div>
+</div>
+<div class="animate-on-scroll fade-right">
+<h3 class="text-4xl font-serif font-bold mb-6">Baked With Passion Since 2012</h3>
+<p class="text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
+                        At Urban Tofa, we believe that bread is the soul of the table. Our journey began over a decade ago with a simple mission: to bring authentic, artisanal baking back to our community.
+                    </p>
+<p class="text-slate-600 dark:text-slate-300 mb-8 leading-relaxed">
+                        Every loaf is handcrafted using traditional long-fermentation techniques and locally sourced, organic ingredients. No additives, no shortcuts—just flour, water, salt, and time.
+                    </p>
+<ul class="space-y-4 mb-10">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span>100% Organic Local Flour</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span>Traditional Stone Oven Baking</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span>Daily Fresh Batches</span>
+</li>
+</ul>
+<button class="text-primary font-bold flex items-center gap-2 hover:gap-4 transition-all">
+                        Learn Our Story <span class="material-symbols-outlined">arrow_right_alt</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Best Sellers (Carousel Concept) -->
+<section class="py-24 overflow-hidden">
+<div class="max-w-7xl mx-auto px-6 lg:px-10 mb-12 flex flex-col items-center text-center gap-6 animate-on-scroll fade-up">
+<div>
+<span class="text-primary font-bold tracking-widest text-xs uppercase block mb-4">Top Rated</span>
+<h3 class="text-3xl font-serif font-bold">Customer Favorites</h3>
+</div>
+<div class="flex gap-4">
+<button class="w-12 h-12 rounded-full border border-neutral-soft flex items-center justify-center hover:bg-primary hover:text-white transition-all bounce-on-hover">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-12 h-12 rounded-full border border-neutral-soft flex items-center justify-center hover:bg-primary hover:text-white transition-all bounce-on-hover">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="flex gap-6 px-6 lg:px-10 overflow-x-auto no-scrollbar pb-8 justify-start lg:justify-center">
+<!-- Item 1 -->
+<div class="min-w-[300px] bg-white dark:bg-primary/10 rounded-xl overflow-hidden shadow-sm border border-neutral-soft dark:border-transparent card-hover glow-on-hover">
+<img class="w-full h-48 object-cover" data-alt="Moist red velvet cake with cream cheese frosting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwv6-TjqGtsP25mGS9-faDRA2bxZrU0eUpX76ITNP92Tbc7RSIkjNd_LkV68kZ_s6DGlg9BOjNAa6CeWd0J50YCb8Q9qfPXiKIOTyX9gxMrJvGEclLITdTymC4cHXs5v-uWhFJuqsXJawGMQyX9sqKzrabJGtxgG_ysqio34InDCgxyz8QHpaf1_6OFIn6FC93pqxwTOeiwhVcBbzxEAjn286szGkaWeuvRs9OFsUZhm2FCs7Lx8eFFR3VmShiFHukHzlI8CWAISZF"/>
+<div class="p-6">
+<h5 class="text-lg font-bold mb-1">Red Velvet Cake</h5>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-4">Crimson sponge with silky cream cheese.</p>
+<div class="flex justify-between items-center">
+<span class="font-bold text-primary">$4.50</span>
+<button class="p-2 bg-primary/10 text-primary rounded-lg hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="min-w-[300px] bg-white dark:bg-primary/10 rounded-xl overflow-hidden shadow-sm border border-neutral-soft dark:border-transparent card-hover glow-on-hover">
+<img class="w-full h-48 object-cover" data-alt="Almond croissant topped with sliced almonds" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiJyITCFcn_rFC-di6vokzW55GhSOXl_92s-S14qiMlrs7S_T7Xvb63kfS_GBDzoQdd_olpHsBfDYHFVe8k3EeP4xX0vkyhmvdTb7z2okAJ52BXGW9hIuc9Rx2Q1SfOsi4EnCFsTQaaRzIvpJnO86BKBYZsHfgAA6vWpCm8w6Sumr8QcGOIvbVhiZG6tyV0Q59TeyhhcAQ2r_S4ZzqTpIR1ywTsXbYMTmq8-mnrkQfhoVDlLSFTHYptH99MkCdPQ_ZDZQ2ouNfbQcj"/>
+<div class="p-6">
+<h5 class="text-lg font-bold mb-1">Almond Croissant</h5>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-4">Double baked with almond frangipane.</p>
+<div class="flex justify-between items-center">
+<span class="font-bold text-primary">$3.75</span>
+<button class="p-2 bg-primary/10 text-primary rounded-lg hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="min-w-[300px] bg-white dark:bg-primary/10 rounded-xl overflow-hidden shadow-sm border border-neutral-soft dark:border-transparent card-hover glow-on-hover">
+<img class="w-full h-48 object-cover" data-alt="Creamy blueberry cheesecake with fresh berries" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDtsKKaDPu1bStfu3sItrBFEwCQnM97ZFibG_ubkqI3JK3IUJdRyzfS9zSlJ6W8yPoLNOayLyBK-h_OziW-3RE6AUU3kePrY-nLIgJsslcTErFEQDtgpxoLh4c1a2yyaPkzL40Q5MXjGn1zghln3PQymrrJuZIm6YRVCiCQw4OQCRyRfeSeCgoKzJIOW_rsj6FciOaPa_2eOZ5KJjnk6FFCM4rIkzZS4s_VHVvFYY0d65u9rgVuuFYpQtDO9HueKBY24MmDhaFLb-J"/>
+<div class="p-6">
+<h5 class="text-lg font-bold mb-1">Blueberry Cheesecake</h5>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-4">Creamy NY style with forest berries.</p>
+<div class="flex justify-between items-center">
+<span class="font-bold text-primary">$5.25</span>
+<button class="p-2 bg-primary/10 text-primary rounded-lg hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="min-w-[300px] bg-white dark:bg-primary/10 rounded-xl overflow-hidden shadow-sm border border-neutral-soft dark:border-transparent card-hover glow-on-hover">
+<img class="w-full h-48 object-cover" data-alt="Strawberry tart with custard and fresh fruit" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDosBucwYkq4RL6Bt4dqdwMumOSCaxKK-fXrA9hRIjEzuYmeil9kKHjslGuME7MqrEMf0ItRS8tUe9YJzkNKSlC43BCAb9yD4CQ0EoK7zBtPYa7GqspTgjf2o5-xmEvV-b1lJ5WAxm1SVGrRB0p4FKR9VbDKCbp_XRtFUNtTqGLfi9yeC1YnS7_S6IlkV0V9voXEWIlXO7g7fSdOzfF0qfbZoGcBewr-ZawYKtoYc-4q9qihotuQt6JFGe9k8DEsAGJXwnaQ6te833Q"/>
+<div class="p-6">
+<h5 class="text-lg font-bold mb-1">Strawberry Tart</h5>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-4">Buttery pastry with vanilla bean cream.</p>
+<div class="flex justify-between items-center">
+<span class="font-bold text-primary">$4.95</span>
+<button class="p-2 bg-primary/10 text-primary rounded-lg hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Gallery -->
+<section class="py-24 px-6 lg:px-10 bg-background-light dark:bg-background-dark">
+<div class="text-center mb-16 animate-on-scroll fade-up">
+<h3 class="text-3xl font-serif font-bold mb-4">The Art of Baking</h3>
+<p class="text-slate-500">A glimpse into our world of flour and flame</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-7xl mx-auto">
+<div class="space-y-4 animate-on-scroll fade-up stagger-1">
+                    <img class="w-full rounded-xl scale-rotate glow-on-hover" data-alt="Inside of the bakery with rustic wooden shelves" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhZJmlxH7Sz3W6jjegmMqiEcSXzlV8R3If3hXMFPVJpvc5eUbDtcaxSTHiNQUWl8oSmVuPdjlEdEZy-UVXnHMVa31J1_uaFXSdIPUx6FpfJK7OSmOb9xwxONaq9xRFBf1YEWha6-XpeyjYzJacoO1x2j07jCzxPnKLvjSkJbJHnG1kIvpfBwlWIhnYon4FXWfUCC3eipo8EGQjqPHuajejUk8YXgLNiLXDDTuMxxS0_gUUGMTT7ab16X2gwNtu7I9u9q02JwdC6_iC"/>
+                    <img class="w-full rounded-xl scale-rotate glow-on-hover" data-alt="Golden croissants being glazed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsXf7_VErWKU2PfCkkTW-gtcgMRT9cE-8W7qDD1VLwL1nZLArZkn9w8qqSvMUce3kkKVKRxFDKI-3UZvRWPtq2hISBHlOxM6pHLePDfSBAdb2611qAU9o2vJNbIUoORrGT-442m7qtjRaDvP3f-zQRxrYp5S8SSrXHhG7ok2Tbf73B6zW-u1H2nFZ957IKl7wLrsnHEkpMn3Bc80W_h8fEhcfA0Q9k3dxtyYV44Z4oSIn9VLB5foMaGRABVMwYJErjIACPutaZcSFr"/>
+</div>
+<div class="space-y-4 pt-10 animate-on-scroll fade-up stagger-2">
+<img class="w-full rounded-xl scale-rotate glow-on-hover" data-alt="Close up of chocolate drizzled on a cake" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXAVPN43s0WGXtsdnWgp8u8q9bzaj7miif-NZmlWsgxccbcLzSzGrFVSXbaGiqkKuj1XtwaT09KeLa7Sy5U9ZeJBACxWtz9bInlAIhUj8iNl6EVFOB3CNZntpzdkyCK03LpRvwFRO7qg2hr7W3wovlX8DPsRBpm5lmLSw0D7azMSberI9zZnO7yh5y3MgZyWiFPduNTjY5qrvroxW1HGYKR6d20wmouTcdg4iEjJKGZJDVQHDkpFTPOJiSwJnTC94LFCM8onpjQJXv"/>
+<img class="w-full rounded-xl scale-rotate glow-on-hover" data-alt="Assorted loaves of sourdough bread" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6xQuYQNX1C7cgJ5EXmlQj03LS7gZ6ZY0w9q4G9OAfbcMFdbIbUEI5p9ISu47BlmE0gBOMODg_CJ7ymM7tJUftCKuD4S25xmj_GHNA3t0VeblwRqjCg0ipe2GLSF7PGjKZ-ck1i66JgZeAQWi6v7xJcfgW2pgqc4uWYePkEZITWbTh9DrTSCEKs6_w7wz5jQttJvrpqBKO0L7WQvCxO5Ymyx7UtkxH3JErOSxvSWow4KCpiKfhAO4uGFb627boPU-SEQ3lxtS9Gxx7"/>
+</div>
+<div class="space-y-4 animate-on-scroll fade-up stagger-3">
+<img class="w-full rounded-xl scale-rotate glow-on-hover" data-alt="Cupcakes with delicate white frosting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7UYcs_3YClfYR2Kd94xI_1yyJiBno_fnao5wnfNH6Ht144wGxh1_rhxQ419NAsVfX4qEVVqSZtjQjLQDq5pkHs4SNss0k4L9i-9STyXZeA4ri4JWZ_MSLlN8PvoVXzCHU7VdNfLCIllhkz0xOB0LpVk1x6qtCdURXsmbfSTI8V9XnHLdiPQSBOI2kID9ZwSZRGTKT22Z2jgYL8ARm7H1OZ4btjTImobtu3PUhXgM-CAHBAdVbd9ydGCRQPHwX0wn1J7vvXAy4r04h"/>
+<img class="w-full rounded-xl scale-rotate glow-on-hover" data-alt="Kneading dough on a floured surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeBE7dLFPXaD77cg9SxGpTHTm2N9CjcztXk4FPnK5KQI0yyvW3vE5zqWx4zff1fzhM4JQjvxqGXBIwGiiLtzdeQNhT_8D-xGoJehch7asb_cB3YE_PwGh9A5qsLoeohX70tPHwq7vMDwssoZ0Wu-81QGHI3O2XcT2FYeIyG3IbpVmhHcUrI3AgDqMIeTt1z5CSIa2kIP2Lh47bJ58MyHYyuH5JX16rZamhho7RXW6wddEJ85oWKouYmAJtMrKBiHFai9_As5YbwYyq"/>
+</div>
+<div class="space-y-4 pt-10 animate-on-scroll fade-up stagger-4">
+<img class="w-full rounded-xl scale-rotate glow-on-hover" data-alt="Tray of colorful macarons ready for sale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsYYjN-BvXCyHnWo0PLpARUUM_U6_CgvqKN5Y60llpIojjfK0x9JjPC4N11J4fJs9qx2SqVqbXog0dUMVNcPr42CfkwQdC6Iz6IBHvyYlnFVKxLYt9qxgvhToVpJ12HSR5-zLCjZuYIA0ANUt9KABK77bswsq40iihY2DQ-ClynhAkMlVBbuaUV41mrm1N8tC8HpP8TNyL3IoRYWUKujmTymt5KCDtQsgkhhuQIlcMN8ZJxUBxcdBkdEqoxkqrVOUzeEDK5bhefqbM"/>
+<img class="w-full rounded-xl scale-rotate glow-on-hover" data-alt="Artistic sprinkle of flour on a dark table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9tKtBMBomgzO8w0yxz3h9gOwqQO7nRULFVHQwiWGdgd6BVBpPdFTLWqsZk4suonCcMraCjbSpzAR5vP-vsTODwRzcwF72sh60KSaGqWZQQ5S-aix7p6iY_vj0WLebu8HuM20_mRWZpDLIcYsyWja2f7KATSVQKhZj_JmHdXj6YqL8Vzw5WPz9rQIQGEPSuDft_W-E6Y2NMZFQV1IKjS-oLXLzXe-OkGbTue3VQrAosZCGLf7Xa0b9eVNbl5pgVBKwijPyW0rx25Mr"/>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-24 px-6 lg:px-10 max-w-7xl mx-auto">
+<div class="grid md:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="p-8 rounded-2xl border border-neutral-soft dark:border-primary/20 bg-white dark:bg-background-dark animate-on-scroll fade-up stagger-1 card-hover glow-on-hover">
+<div class="flex text-primary mb-4">
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined fill-1">star</span>
+</div>
+<p class="text-slate-600 dark:text-slate-300 italic mb-6">"The sourdough here is unlike anything I've tasted outside of San Francisco. The crust is perfect every time."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/20"></div>
+<div>
+<p class="font-bold text-sm">Sarah Jenkins</p>
+<p class="text-xs text-slate-400">Verified Foodie</p>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="p-8 rounded-2xl border border-neutral-soft dark:border-primary/20 bg-white dark:bg-background-dark animate-on-scroll fade-up stagger-2 card-hover glow-on-hover">
+<div class="flex text-primary mb-4">
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined fill-1">star</span>
+</div>
+<p class="text-slate-600 dark:text-slate-300 italic mb-6">"I ordered a custom chocolate cake for my daughter's birthday and it was the star of the show. Rich and decadent."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/20"></div>
+<div>
+<p class="font-bold text-sm">David Miller</p>
+<p class="text-xs text-slate-400">Regular Customer</p>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="p-8 rounded-2xl border border-neutral-soft dark:border-primary/20 bg-white dark:bg-background-dark animate-on-scroll fade-up stagger-3 card-hover glow-on-hover">
+<div class="flex text-primary mb-4">
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined fill-1">star</span>
+</div>
+<p class="text-slate-600 dark:text-slate-300 italic mb-6">"Early morning coffee and a fresh croissant at Urban Tofa is my daily ritual. The staff is so welcoming."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/20"></div>
+<div>
+<p class="font-bold text-sm">Elena Rodriguez</p>
+<p class="text-xs text-slate-400">Local Resident</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Order CTA -->
+<section class="mx-6 lg:mx-10 mb-24">
+<div class="max-w-7xl mx-auto bg-pastel-pink dark:bg-primary/20 rounded-3xl p-12 text-center animate-on-scroll fade-up glow-on-hover">
+<h3 class="text-4xl font-serif font-bold text-slate-900 dark:text-white mb-4">Fresh treats waiting for you.</h3>
+<p class="text-slate-700 dark:text-slate-200 mb-8 max-w-md mx-auto">Don't wait! Get your favorites delivered to your door or ready for pickup in 20 minutes.</p>
+<button class="px-10 py-4 bg-primary text-white font-bold rounded-xl hover:shadow-xl transition-all btn-ripple animated-gradient bounce-on-hover">Order Now</button>
+</div>
+</section>
+<!-- Location & Contact -->
+<section class="py-24 px-6 lg:px-10 max-w-7xl mx-auto">
+<div class="grid md:grid-cols-2 gap-12">
+<div class="bg-neutral-soft dark:bg-primary/10 rounded-2xl p-10 animate-on-scroll fade-left card-hover glow-on-hover">
+<h3 class="text-2xl font-serif font-bold mb-8">Visit Our Bakery</h3>
+<div class="space-y-6">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1">location_on</span>
+<div>
+<p class="font-bold">Address</p>
+<p class="text-slate-600 dark:text-slate-400">Plot no. 312, Rajmal Arcade, opp. Pushpanjali Hospital, Aakriti Ecocity, Salaiya
+<br/>Bhopal, Madhya Pradesh 462039</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1">schedule</span>
+<div>
+<p class="font-bold">Opening Hours</p>
+<p class="text-slate-600 dark:text-slate-400">Mon - Fri: 7:00 AM - 6:00 PM<br/>Sat - Sun: 8:00 AM - 4:00 PM</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1">call</span>
+<div>
+<p class="font-bold">Contact</p>
+<p class="text-slate-600 dark:text-slate-400">+91 76111 76444<br/>hello@urbantofa.com</p>
+</div>
+</div>
+</div>
+</div>
+<div class="rounded-2xl overflow-hidden min-h-[400px] animate-on-scroll fade-right">
+<div class="w-full h-full bg-slate-200 dark:bg-primary/5 flex items-center justify-center relative overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Map view of the bakery's neighborhood location" data-location="Portland, Oregon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWfyTVaRm8iw8hv-rkuCjwJ4tAEMd3vQAVqt-yYqAStFjew6CRZzisZ3dmHWLQZUfHcWVq-cUIgA6wdVeMKsFjkBWqD2HIpRy3osgzitzgn1_qGKFDBc8kowVWBDiDTLvMVHXwAITD_L9qlFp3P8VTyP8w32yw4ytDn1m1OhAIAEjqOjyrYoje5ZZsKFUEVc3GbEY3HHRovRkCsGkFIgvDOlgfeH_4LHAaRryVa_fdRDmYYbu6dR0g7tMJ6Lyb9WBIU54vrEc4MnA5"/>
+<div class="absolute inset-0 bg-primary/10"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white p-3 rounded-full shadow-lg float-animation">
+<span class="material-symbols-outlined text-primary text-3xl">storefront</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-white dark:bg-background-dark border-t border-neutral-soft dark:border-primary/20 py-20 px-6 lg:px-10">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+<div class="col-span-1 md:col-span-1">
+<div class="flex items-center gap-3 mb-6">
+<img alt="Urban Tofa Logo" class="h-8 w-auto" data-alt="Urban Tofa bakery logo for footer" src="urbantofa1.png"/>
+<h2 class="text-lg font-bold text-primary">Urban Tofa</h2>
+</div>
+<p class="text-sm text-slate-500 mb-6">Handcrafting joy since 2012. Join us for a taste of authentic tradition.</p>
+<div class="flex gap-4">
+<a class="w-8 h-8 rounded-full border border-neutral-soft flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all hover:scale-110 hover:shadow-lg" href="#">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"></path></svg>
+</a>
+<a class="w-8 h-8 rounded-full border border-neutral-soft flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all hover:scale-110 hover:shadow-lg" href="#">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.791-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.209-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+</a>
+</div>
+</div>
+<div>
+<h5 class="font-bold mb-6">Quick Links</h5>
+<ul class="space-y-4 text-sm text-slate-500">
+<li><a class="hover:text-primary" href="#">Our Menu</a></li>
+<li><a class="hover:text-primary" href="#">Bulk Orders</a></li>
+<li><a class="hover:text-primary" href="#">Gift Cards</a></li>
+<li><a class="hover:text-primary" href="#">Privacy Policy</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold mb-6">Support</h5>
+<ul class="space-y-4 text-sm text-slate-500">
+<li><a class="hover:text-primary" href="#">Help Center</a></li>
+<li><a class="hover:text-primary" href="#">Track Order</a></li>
+<li><a class="hover:text-primary" href="#">Shipping Info</a></li>
+<li><a class="hover:text-primary" href="#">Contact Us</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold mb-6">Newsletter</h5>
+<p class="text-sm text-slate-500 mb-4">Get sweet updates and recipes.</p>
+<div class="flex flex-col gap-2">
+<input class="rounded-lg border-neutral-soft dark:bg-primary/10 text-sm focus:ring-primary focus:border-primary transition-all" placeholder="Your email address" type="email"/>
+<button class="bg-primary text-white py-2 rounded-lg text-sm font-bold btn-ripple hover:shadow-lg transition-all animated-gradient bounce-on-hover">Subscribe</button>
+</div>
+</div>
+</div>
+<div class="pt-8 border-t border-neutral-soft dark:border-primary/20 text-center text-xs text-slate-400">
+                © 2024 Urban Tofa Bakery. All rights reserved.
+            </div>
+</div>
+</footer>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .fill-1 {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Fade-in animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+        
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .animate-on-scroll.visible {
+            opacity: 1;
+        }
+        
+        .fade-up {
+            transform: translateY(30px);
+        }
+        
+        .fade-up.visible {
+            transform: translateY(0);
+        }
+        
+        .fade-left {
+            transform: translateX(-30px);
+        }
+        
+        .fade-left.visible {
+            transform: translateX(0);
+        }
+        
+        .fade-right {
+            transform: translateX(30px);
+        }
+        
+        .fade-right.visible {
+            transform: translateX(0);
+        }
+        
+        /* Parallax effect */
+        .parallax {
+            transition: transform 0.5s ease-out;
+        }
+        
+        /* Enhanced hover effects */
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Button ripple effect */
+        .btn-ripple {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-ripple::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn-ripple:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        /* Floating animation */
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Shimmer effect */
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            background-size: 1000px 100%;
+            animation: shimmer 2s infinite;
+        }
+        
+        /* Glow effect */
+        .glow-on-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .glow-on-hover:hover {
+            box-shadow: 0 0 20px rgba(139, 94, 60, 0.5);
+        }
+        
+        /* Scale and rotate effect */
+        .scale-rotate:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+        
+        /* Glassmorphism enhanced */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Image overlay effect */
+        .img-overlay-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .img-overlay-effect::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(139, 94, 60, 0.3), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .img-overlay-effect:hover::after {
+            opacity: 1;
+        }
+        
+        /* Stagger animation delays */
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        .stagger-5 { animation-delay: 0.5s; }
+        .stagger-6 { animation-delay: 0.6s; }
+        
+        /* Gradient animation */
+        @keyframes gradient-shift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        
+        .animated-gradient {
+            background: linear-gradient(45deg, #8b5e3c, #c4926d, #8b5e3c);
+            background-size: 200% 200%;
+            animation: gradient-shift 3s ease infinite;
+        }
+        
+        /* Bounce on hover */
+        .bounce-on-hover {
+            transition: transform 0.3s ease;
+        }
+        
+        .bounce-on-hover:hover {
+            animation: bounce 0.5s;
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            25% {
+                transform: translateY(-10px);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+            75% {
+                transform: translateY(-7px);
+            }
+        }
+    </style>
+    
+    <script>
+        // Scroll animation observer
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all elements with animate-on-scroll class
+            document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Parallax effect on scroll
+            let lastScrollTop = 0;
+            window.addEventListener('scroll', function() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                const parallaxElements = document.querySelectorAll('.parallax');
+                
+                parallaxElements.forEach(el => {
+                    const speed = el.dataset.speed || 0.5;
+                    const yPos = -(scrollTop * speed);
+                    el.style.transform = `translateY(${yPos}px)`;
+                });
+                
+                lastScrollTop = scrollTop;
+            });
+            
+            // Shopping cart pulse animation
+            const cartBtn = document.querySelector('button[class*="shopping_bag"]')?.parentElement;
+            if (cartBtn) {
+                setInterval(() => {
+                    cartBtn.style.animation = 'pulse 1s ease-in-out';
+                    setTimeout(() => {
+                        cartBtn.style.animation = '';
+                    }, 1000);
+                }, 5000);
+            }
+            
+            // Add ripple effect to buttons
+            document.querySelectorAll('button').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    const ripple = document.createElement('span');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    ripple.style.width = ripple.style.height = size + 'px';
+                    ripple.style.left = x + 'px';
+                    ripple.style.top = y + 'px';
+                    ripple.style.position = 'absolute';
+                    ripple.style.borderRadius = '50%';
+                    ripple.style.background = 'rgba(255, 255, 255, 0.5)';
+                    ripple.style.transform = 'scale(0)';
+                    ripple.style.animation = 'ripple-effect 0.6s ease-out';
+                    ripple.style.pointerEvents = 'none';
+                    
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => ripple.remove(), 600);
+                });
+            });
+            
+            // Counter animation for "12+ Years of Craft"
+            const counterElement = document.querySelector('.text-4xl.font-serif.font-bold.text-primary');
+            if (counterElement && counterElement.textContent.includes('12+')) {
+                let hasAnimated = false;
+                const counterObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting && !hasAnimated) {
+                            hasAnimated = true;
+                            let count = 0;
+                            const target = 12;
+                            const duration = 2000;
+                            const increment = target / (duration / 16);
+                            
+                            const timer = setInterval(() => {
+                                count += increment;
+                                if (count >= target) {
+                                    counterElement.textContent = '12+';
+                                    clearInterval(timer);
+                                } else {
+                                    counterElement.textContent = Math.floor(count) + '+';
+                                }
+                            }, 16);
+                        }
+                    });
+                }, { threshold: 0.5 });
+                
+                counterObserver.observe(counterElement);
+            }
+        });
+        
+        // Ripple animation keyframes
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple-effect {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body></html>
